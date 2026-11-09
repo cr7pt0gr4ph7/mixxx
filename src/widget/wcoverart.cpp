@@ -1,5 +1,6 @@
 #include "widget/wcoverart.h"
 
+#include <QEvent>
 #include <QStyleOption>
 #include <QStylePainter>
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QDialog>
 #include <QMainWindow>
 #include <QString>
 #include <memory>
@@ -18,6 +19,7 @@ class LaunchImage;
 class VisualsManager;
 class WMainMenuBar;
 struct LibraryScanResultSummary;
+class QMessageBox;
 
 namespace mixxx {
 

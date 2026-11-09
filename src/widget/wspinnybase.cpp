@@ -1,6 +1,7 @@
 #include "widget/wspinnybase.h"
 
 #include <QApplication>
+#include <QEvent>
 #include <QtDebug>
 
 #include "control/controlproxy.h"

@@ -4,6 +4,7 @@
 #include <QCloseEvent>
 #include <QDebug>
 #include <QFileDialog>
+#include <QMessageBox>
 #include <QOpenGLContext>
 #include <QUrl>
 

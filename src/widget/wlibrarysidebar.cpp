@@ -1,6 +1,7 @@
 #include "widget/wlibrarysidebar.h"
 
 #include <QApplication>
+#include <QEvent>
 #include <QHeaderView>
 #include <QUrl>
 #include <QtDebug>

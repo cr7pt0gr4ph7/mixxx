@@ -6,7 +6,6 @@
 
 #include <QDir>
 #include <QMap>
-#include <QMessageBox>
 #include <QSettings>
 #include <QString>
 #include <QStringList>
