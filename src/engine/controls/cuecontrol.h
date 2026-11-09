@@ -9,7 +9,6 @@
 
 #include "engine/controls/enginecontrol.h"
 #include "preferences/colorpalettesettings.h"
-#include "preferences/usersettings.h"
 #include "track/cue.h"
 #include "track/track_decl.h"
 #include "util/parented_ptr.h"
