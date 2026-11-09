@@ -1,8 +1,7 @@
 #include "widget/weffectparameternamebase.h"
 
 #include <QDrag>
-#include <QDragEnterEvent>
-#include <QDropEvent>
+#include <QEvent>
 #include <QMimeData>
 
 #include "effects/effectknobparameterslot.h"

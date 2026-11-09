@@ -1,6 +1,5 @@
 #include "widget/wwaveformviewer.h"
 
-#include <QDragEnterEvent>
 #include <QEvent>
 
 #include "control/controlproxy.h"

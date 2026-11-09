@@ -1,6 +1,6 @@
 #include <widget/hotcuedrag.h>
 
-#include <QDragEnterEvent>
+#include <QEvent>
 #include <QMouseEvent>
 
 #include "mixer/playerinfo.h"

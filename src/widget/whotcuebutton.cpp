@@ -4,7 +4,7 @@
 
 #include <QApplication>
 #include <QDrag>
-#include <QDragEnterEvent>
+#include <QEvent>
 #include <QDropEvent>
 #include <QMimeData>
 #include <QMouseEvent>
