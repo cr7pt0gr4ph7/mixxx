@@ -1,6 +1,7 @@
 #include "widget/wtracktableview.h"
 
 #include <QDrag>
+#include <QEvent>
 #include <QMessageBox>
 #include <QModelIndex>
 #include <QScrollBar>

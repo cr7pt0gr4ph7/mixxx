@@ -14,6 +14,7 @@ class ControlObject;
 class ControlPushButton;
 class Library;
 class LibraryControl;
+class QKeyEvent;
 class WLibrary;
 class WLibrarySidebar;
 class WSearchLineEdit;

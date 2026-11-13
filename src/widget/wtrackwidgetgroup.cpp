@@ -1,5 +1,6 @@
 #include "widget/wtrackwidgetgroup.h"
 
+#include <QEvent>
 #include <QStylePainter>
 
 #include "control/controlobject.h"
