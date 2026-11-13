@@ -8,6 +8,7 @@
 
 #include "control/controlbehavior.h"
 #include "control/controlvalue.h"
+#include "preferences/configkey.h"
 #include "preferences/usersettings.h"
 
 class ControlObject;
