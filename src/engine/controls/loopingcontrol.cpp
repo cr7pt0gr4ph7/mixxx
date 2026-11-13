@@ -1456,6 +1456,14 @@ bool LoopingControl::quantizeEnabledAndHasTrueTrackBeats() const {
     return m_pQuantizeEnabled->toBool() && m_trueTrackBeats;
 }
 
+mixxx::BeatsPointer LoopingControl::getFake60BpmBeats() {
+    auto fakeBeats = mixxx::Beats::fromConstTempo(
+            frameInfo().sampleRate,
+            mixxx::audio::kStartFramePos,
+            mixxx::Bpm(60.0));
+    return fakeBeats;
+}
+
 double LoopingControl::findBeatloopSizeForLoop(
         mixxx::audio::FramePos startPosition,
         mixxx::audio::FramePos endPosition) const {
