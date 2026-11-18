@@ -2,6 +2,38 @@
 # README: This script is used by STAGING_MERGE_SCRIPT.sh and contains
 #         the actual implementation of the merging logic.
 
+function parse_args() {
+    merge_mode=
+    case "$1" in
+    merge|merge-normal)
+        merge_mode=merge-normal
+        echo "[Info] Merging all branches into the staging branch (mode: $merge_mode)"
+        ;;
+    merge-squash)
+        echo "[Info] Merging all branches into a squashed linear history (mode: $merge_mode)"
+        ;;
+    merge-rebase|merge-with-rebase)
+        merge_mode=merge-rebase
+        echo "[Info] Merging all branches into a complete linear history (mode: $merge_mode)"
+        ;;
+    rebase)
+        merge_mode=update-rebase
+        merge_upstream_ref="$2"
+        echo "[Info] Rebasing each branch onto the given upstream ref $merge_upstream_ref (mode: $merge_mode)"
+        ;;
+    report)
+        merge_mode=report
+        echo "[Info] Creating a report of all branches to be merged."
+        ;;
+    *)
+        echo "[Error] Invalid merge mode $1"
+        exit 1
+        ;;
+    esac
+
+    echo "[Info] Merge Mode: $merge_mode"
+}
+
 function check_for_uncommitted_changes() {
     if [ -n "$(git status --porcelain)" ]; then
         # There are uncommitted changes. Let the user confirm that this is intentional
@@ -38,8 +70,10 @@ function add_branches() {
     local flag_wip=0
     local flag_optional=0
     local flag_norebase=0
+    local flag_external=0
     local arg_branch_name=
     local arg_message=0
+    local output_group_emitted=0
 
     function add_branches__foreach() {
         if [ -z "$arg_branch_name" ]; then
@@ -58,7 +92,45 @@ function add_branches() {
             else
                 echo "[Branch] $arg_branch_name"
             fi
-            merge_branch $arg_branch_name
+            case "$merge_mode" in
+            merge-normal)
+                merge_branch $arg_branch_name
+                ;;
+            merge-squash|merge-rebase|update-rebase)
+                echo "[Error] Operation mode $1 is not yet implemented"
+                exit 1
+                ;;
+            report)
+                if [ $output_group_emitted -eq 0 ]; then
+                    echo ""
+                    echo "- $group_title"
+                    echo "  - $group_description"
+                    output_group_emitted=1
+                fi
+                echo -n "    - "
+                if [ $flag_skip -eq 1 ]; then
+                    echo -n "~~"
+                fi
+                echo -n "\`$arg_branch_name\`"
+                if [ $flag_wip -eq 1 ]; then
+                    echo -n " (WIP)"
+                fi
+                if [ $flag_external -eq 1 ]; then
+                    echo -n " (EXTERNAL)"
+                fi
+                if [ -n "$arg_pull_request" ]; then
+                    echo -n " ($arg_pull_request)"
+                fi
+                if [ $flag_skip -eq 1 ]; then
+                    echo -n "~~"
+                fi
+                echo ""
+                ;;
+            *)
+                echo "[Error] Invalid operation mode $1"
+                exit 1
+                ;;
+            esac
         fi
     }
 
@@ -77,6 +149,7 @@ function add_branches() {
             flag_wip=0
             flag_optional=0
             flag_norebase=0
+            flag_external=0
             ;;
         -s|--skip|--is-not-needed|--not-needed|--is-stale|--stale|--is-unused|--unused)
             flag_skip=1
@@ -87,7 +160,11 @@ function add_branches() {
         -o|--is-optional|--optional)
             flag_optional=1
             ;;
-        -n|--no-rebase|-e|--external|--is-external)
+        -n|--no-rebase)
+            flag_norebase=1
+            ;;
+        -e|--external|--is-external)
+            flag_external=1
             flag_norebase=1
             ;;
         -m|--message)

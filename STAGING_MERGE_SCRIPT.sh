@@ -47,6 +47,8 @@ esac
 # Import utility functions
 source "${MERGE_UTILS_LOCATION}"
 
+parse_args "$@"
+
 # This script assumes that we are on the most current version of the
 # main branch. At the last update of this script that was commit
 # dc4bf99322bb9a4c59483d24c2c40d1df2d1b726
