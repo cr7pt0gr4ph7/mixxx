@@ -27,6 +27,71 @@ function check_for_uncommitted_changes() {
     fi
 }
 
+function add_branches() {
+    local group_title="$1"
+    local group_description="$2"
+    shift
+
+    local flag_branch=0
+    local flag_skip=0
+    local flag_wip=0
+    local arg_branch_name=
+
+    function add_branches__foreach() {
+        if [ -z "$arg_branch_name" ]; then
+            if [ $flag_branch -eq 1 ]; then
+                echo "[Error] Missing branch name after \"--branch\""
+                exit 1
+            fi
+        elif [ $flag_branch -eq 0 ]; then
+            echo "[Error] Missing \"--branch\" before branch name \"$arg_branch_name\""
+            exit 1
+        elif [ $flag_skip -eq 1 ]; then
+            echo "[Skipped] $arg_branch_name was flagged with --skip"
+        elif [ $flag_wip -eq 1 ]; then
+            echo "[Branch] $arg_branch_name (WIP)"
+            merge_branch $arg_branch_name
+        else
+            echo "[Branch] $arg_branch_name"
+            merge_branch $arg_branch_name
+        fi
+    }
+
+    while true; do
+        shift || break
+        case $1 in
+        --branch)
+            add_branches__foreach
+            arg_branch_name=
+            flag_branch=1
+            flag_skip=0
+            flag_wip=0
+            ;;
+        --skip)
+            flag_skip=1
+            ;;
+        --wip)
+            flag_wip=1
+            ;;
+        --*)
+            echo "[Error] Unknown flag: $1"
+            exit 1
+            ;;
+        *)
+            arg_branch_name="$1"
+            ;;
+        esac
+    done
+
+    if [ -n "$arg_branch_name" ]; then
+        add_branches__foreach
+    fi
+    arg_branch_name=
+    flag_branch=0
+    flag_skip=0
+    flag_wip=0
+}
+
 function merge_branch() {
     local feature_branch=$1
     local branch_type=$2

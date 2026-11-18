@@ -53,12 +53,14 @@ source "${MERGE_UTILS_LOCATION}"
 
 check_for_uncommitted_changes
 
-# Calculate remaining play time for the Auto DJ queue
-merge_branch rtm_autodj_deckattributes
-merge_branch rtm_autodj_trackattributes
-merge_branch rtm_autodj_calculatetransition
-merge_branch rtm_autodj_displayremaining
-merge_branch rtm_autodj_remaining
+add_branches \
+    "Auto DJ" \
+    "Calculate remaining play time for the Auto DJ queue" \
+    --branch rtm_autodj_deckattributes \
+    --branch rtm_autodj_trackattributes \
+    --branch rtm_autodj_calculatetransition \
+    --branch rtm_autodj_displayremaining \
+    --branch rtm_autodj_remaining
 
 # Keyboard controls for editing the star rating in the tracks table
 merge_branch rtm_fix-star-rating-editor
