@@ -97,32 +97,36 @@ function merge_branch() {
     fi
 }
 
-if [ -n "$(git status --porcelain)" ]; then
-    # There are uncommitted changes. Let the user confirm that this is intentional
-    # In practice, the only file that should have uncommitted changes is this merge script.
-    # Everything else should be clean.
-    echo ""
-    git status
-    echo ""
+function check_for_uncommitted_changes() {
+    if [ -n "$(git status --porcelain)" ]; then
+        # There are uncommitted changes. Let the user confirm that this is intentional
+        # In practice, the only file that should have uncommitted changes is this merge script.
+        # Everything else should be clean.
+        echo ""
+        git status
+        echo ""
 
-    while true; do
-        read -r -p "[Warning] Your working directory contains changes. Do you still want to proceed? (y/n) " yn
+        while true; do
+            read -r -p "[Warning] Your working directory contains changes. Do you still want to proceed? (y/n) " yn
 
-        case $yn in
-            [yY])
-                echo "Proceeding..."
-                break;;
-            [nN])
-                echo "Aborting...";
-                exit;;
-            * ) ;;
-        esac
-    done
-fi
+            case $yn in
+                [yY])
+                    echo "Proceeding..."
+                    break;;
+                [nN])
+                    echo "Aborting...";
+                    exit;;
+                * ) ;;
+            esac
+        done
+    fi
+}
 
 # This script assumes that we are on the most current version of the
 # main branch. At the last update of this script that was commit
 # 86126792a3a11b493a74ea133dc1260890d9c200
+
+check_for_uncommitted_changes
 
 # Calculate remaining play time for the Auto DJ queue
 merge_branch rtm_autodj_deckattributes
