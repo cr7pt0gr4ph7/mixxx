@@ -49,7 +49,7 @@ source "${MERGE_UTILS_LOCATION}"
 
 # This script assumes that we are on the most current version of the
 # main branch. At the last update of this script that was commit
-# 86126792a3a11b493a74ea133dc1260890d9c200
+# dc4bf99322bb9a4c59483d24c2c40d1df2d1b726
 
 check_for_uncommitted_changes
 
