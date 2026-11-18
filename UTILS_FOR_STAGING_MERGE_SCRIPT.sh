@@ -52,11 +52,12 @@ function add_branches() {
             exit 1
         elif [ $flag_skip -eq 1 ]; then
             echo "[Skipped] $arg_branch_name was flagged with --skip"
-        elif [ $flag_wip -eq 1 ]; then
-            echo "[Branch] $arg_branch_name (WIP)"
-            merge_branch $arg_branch_name
         else
-            echo "[Branch] $arg_branch_name"
+            if [ $flag_wip -eq 1 ]; then
+                echo "[Branch] $arg_branch_name (WIP)"
+            else
+                echo "[Branch] $arg_branch_name"
+            fi
             merge_branch $arg_branch_name
         fi
     }
