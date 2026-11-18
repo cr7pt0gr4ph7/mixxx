@@ -53,8 +53,7 @@ source "${MERGE_UTILS_LOCATION}"
 
 check_for_uncommitted_changes
 
-add_branches \
-    "Auto DJ" \
+add_branches "Auto DJ" \
     "Calculate remaining play time for the Auto DJ queue" \
     --branch rtm_autodj_deckattributes \
     --branch rtm_autodj_trackattributes \
@@ -62,77 +61,109 @@ add_branches \
     --branch rtm_autodj_displayremaining \
     --branch rtm_autodj_remaining
 
-# Keyboard controls for editing the star rating in the tracks table
-merge_branch rtm_fix-star-rating-editor
+add_branches "Tracks Table" \
+    "Keyboard controls for editing the star rating in the tracks table" \
+    --branch rtm_fix-star-rating-editor
 
-# Track Info Dialog fixes & improvements
-merge_branch rtm_trackinfo_readonlyfields
-merge_branch rtm_trackinfo_leftright_original
-# merge_branch rtm_trackinfo_lastplayed
-merge_branch rtm_trackinfo_colorpicker
-merge_branch rtm_trackinfo_multiline
-merge_branch rtm_trackinfo_button
-merge_branch rtm_trackinfo_alignment
-merge_branch rtm_trackinfo_starrating
-merge_branch rtm_trackinfo_updown
+add_branches "Track Info Dialog" \
+    "Track Info Dialog fixes & improvements" \
+    --branch rtm_trackinfo_readonlyfields \
+    --branch rtm_trackinfo_leftright \
+    --branch rtm_trackinfo_lastplayed --skip \
+    --branch rtm_trackinfo_colorpicker \
+    --branch rtm_trackinfo_multiline \
+    --branch rtm_trackinfo_button \
+    --branch rtm_trackinfo_alignment \
+    --branch rtm_trackinfo_starrating \
+    --branch rtm_trackinfo_updown
 
-# Usability improvements for the loop size & beat jump size controls
-merge_branch rtm_beatspinbox
+add_branches "Beat & Loop Size" \
+    "Usability improvements for the loop size & beat jump size controls" \
+    --branch rtm_beatspinbox
 
-# Toast notifications when tracks are added to / removed from playlists and the Auto DJ queue
-merge_branch wip_toast-notifications
+add_branches "Toast Notifications" \
+    "Toast notifications when tracks are added to / removed from playlists and the Auto DJ queue" \
+    --branch wip_toast-notifications --is-wip
 
-# Re-enable search in the Auto DJ view
-merge_branch rtm_style-active-search-control
-merge_branch rtm_autodj_search
+add_branches "Auto DJ" \
+    "Re-enable search in the Auto DJ view" \
+    --branch rtm_style-active-search-control \
+    --branch rtm_autodj_search
 
-# Highlight the Auto DJ node if the queue contains the currently selected track
-merge_branch rtm_autodj_selectedtrack
+add_branches "Auto DJ" \
+    "Highlight the Auto DJ node if the queue contains the currently selected track" \
+    --branch rtm_autodj_selectedtrack
 
-# Subcrates & necessary foundational improvements to drag & drop
-merge_branch rtm_sidebar_dragdrop
-merge_branch rtm_sidebar_autocollapse
-merge_branch rtm_sidebar_longhover
-merge_branch rtm_sidebar_restore
-merge_branch rtm_treeitem_url
-merge_branch rtm_treeitem_index
-# merge_branch rtm_treeitem_expandable # Not needed
-merge_branch rtm_subcrates
-merge_branch rtm_subcrates_nestedmenus
-# merge_branch rtm_subcrates_more
+add_branches "Nested Crates & Playlists" \
+    "Necessary foundational improvements to drag & drop" \
+    --branch rtm_sidebar_dragdrop \
+    --branch rtm_sidebar_autocollapse \
+    --branch rtm_sidebar_longhover --is-optional \
+    --branch rtm_sidebar_restore \
+    --branch rtm_treeitem_url \
+    --branch rtm_treeitem_index \
+    --branch rtm_treeitem_expandable --skip --not-needed
 
-# Context menu uncluttering for crates & playlists
-merge_branch rtm_crates_moremenu
-merge_branch rtm_playlists_moremenu
+add_branches "Nested Crates & Playlists" \
+    "Subcrates" \
+    --branch rtm_subcrates \
+    --branch rtm_subcrates_nestedmenus \
+    --branch rtm_subcrates_more --skip --is-stale
 
-# "Export all" for crates
-merge_branch rtm_crates_enginedj
-merge_branch rtm_crates_exportall
+add_branches "Tracks Table" \
+    "Context menu uncluttering for crates & playlists" \
+    --branch rtm_crates_moremenu \
+    --branch rtm_playlists_moremenu
 
-# --repair-database and --migrate-database CLI options
-merge_branch rtm_cli_repairdatabase
-merge_branch rtm_cli_migratedatabase
+add_branches "Crates" \
+    "\"Export all\" for crates" \
+    --branch rtm_crates_enginedj \
+    --branch rtm_crates_exportall
 
-# "Reset Played State" menu item, and accurate
-# "played_at" tracking for set logs
-merge_branch rtm_setlog_resetplayed
-merge_branch rtm_setlog_storeplayedat
+add_branches "CLI" \
+    "--repair-database CLI option & menu item for forcing a database repair" \
+    --branch rtm_cli_repairdatabase
 
-# Currently not used
-# merge_branch wip_misc_stuff
-# merge_branch rtm_serato_id
-# merge_branch rtm_traktor_id
-# merge_branch rtm_rekordbox_id
-# merge_branch rtm_playlist_id
+add_branches "CLI" \
+    "--migrate-database CLI option for forcing a database migration" \
+    --branch rtm_cli_migratedatabase
 
-# merge_branch ready-for-merge/sound-device-reload # Skipped, not necessary yet
-# merge_branch wip/more-hotcue-buttons # Skipped, not necessary yet
-# merge_branch wip/auto-fade-controller # Skipped, not necessary yet
-# merge_branch wip/soft-pitch-ramp # Skipped, not necessary yet
-# merge_branch wip/metadata-push # Skipped, not necessary yet
-# merge_branch ext/ronso0/trackmenu-left-close-submenu # https://github.com/mixxxdj/mixxx/pull/13602 # Replaced by rtm_subcrates_nestedmenus
-merge_branch ext/ronso0/cpu-pinning # https://github.com/mixxxdj/mixxx/pull/12806/
-merge_branch ext/ronso0/waveform-zoom-controlpotmeter # https://github.com/mixxxdj/mixxx/pull/12387
-# merge_branch ext/makszim/playlist-folder-structure # https://github.com/mixxxdj/mixxx/pull/16669
-merge_branch rtm_playlists_folders # Custom version of https://github.com/mixxxdj/mixxx/pull/16669
-merge_branch ext/coaux/patch_plexport # https://github.com/mixxxdj/mixxx/pull/16698
+add_branches "Setlogs" \
+    "\"Reset Played State\" menu item for setlogs" \
+    --branch rtm_setlog_resetplayed
+
+add_branches "Unused" \
+    "Currently not used" \
+    --branch wip_misc_stuff --skip --is-unused --is-stale \
+    --branch rtm_serato_id --skip --is-unused --is-stale \
+    --branch rtm_traktor_id --skip --is-unused --is-stale \
+    --branch rtm_rekordbox_id --skip --is-unused --is-stale \
+    --branch rtm_playlist_id --skip --is-unused --is-stale
+
+add_branches "Unused" \
+    "Skipped, not necessary yet" \
+    --branch ready-for-merge/sound-device-reload --skip -m "Skipped, not necessary yet" \
+    --branch wip/more-hotcue-buttons --skip -m "Skipped, not necessary yet" \
+    --branch wip/auto-fade-controller --skip -m "Skipped, not necessary yet" \
+    --branch wip/soft-pitch-ramp --skip -m "Skipped, not necessary yet" \
+    --branch wip/metadata-push --skip -m "Skipped, not necessary yet"
+
+add_branches "Pull Requests" \
+    "PRs by other authors" \
+    --branch ext/ronso0/trackmenu-left-close-submenu \
+        --skip -m "Replaced by rtm_subcrates_nestedmenus" \
+        --stale --external --pr https://github.com/mixxxdj/mixxx/pull/13602 \
+    --branch ext/ronso0/cpu-pinning \
+        --external --pr https://github.com/mixxxdj/mixxx/pull/12806/ \
+    --branch ext/ronso0/waveform-zoom-controlpotmeter \
+        --external --pr https://github.com/mixxxdj/mixxx/pull/12387 \
+    --branch ext/makszim/playlist-folder-structure \
+        --skip -m "Replaced by rtm_playlist_folders" \
+        --stale --external --pr https://github.com/mixxxdj/mixxx/pull/16669 \
+    --branch ext/coaux/patch_plexport \
+        --external --pr https://github.com/mixxxdj/mixxx/pull/16698
+
+add_branches "Nested Crates & Playlists" \
+    "Sub-Playlists" \
+    --branch rtm_playlists_folders \
+        --message "Custom version of https://github.com/mixxxdj/mixxx/pull/16669"

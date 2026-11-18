@@ -33,9 +33,13 @@ function add_branches() {
     shift
 
     local flag_branch=0
+    local flag_message=0
     local flag_skip=0
     local flag_wip=0
+    local flag_optional=0
+    local flag_norebase=0
     local arg_branch_name=
+    local arg_message=0
 
     function add_branches__foreach() {
         if [ -z "$arg_branch_name" ]; then
@@ -60,25 +64,51 @@ function add_branches() {
     while true; do
         shift || break
         case $1 in
-        --branch)
+        -b|--branch)
             add_branches__foreach
             arg_branch_name=
+            arg_message=
+            arg_pull_request=
             flag_branch=1
+            flag_message=0
+            flag_pr=0
             flag_skip=0
             flag_wip=0
+            flag_optional=0
+            flag_norebase=0
             ;;
-        --skip)
+        -s|--skip|--is-not-needed|--not-needed|--is-stale|--stale|--is-unused|--unused)
             flag_skip=1
             ;;
-        --wip)
+        -w|--is-wip|--wip)
             flag_wip=1
             ;;
-        --*)
+        -o|--is-optional|--optional)
+            flag_optional=1
+            ;;
+        -n|--no-rebase|-e|--external|--is-external)
+            flag_norebase=1
+            ;;
+        -m|--message)
+            flag_message=1
+            ;;
+        -p|--pr)
+            flag_pr=1
+            ;;
+        -*|--*)
             echo "[Error] Unknown flag: $1"
             exit 1
             ;;
         *)
-            arg_branch_name="$1"
+            if [ $flag_message -eq 1 ]; then
+                arg_message="$1"
+                flag_message=0
+            elif [ $flag_pr -eq 1 ]; then
+                arg_pull_request="$1"
+                flag_pr=0
+            else
+                arg_branch_name="$1"
+            fi
             ;;
         esac
     done
@@ -87,9 +117,14 @@ function add_branches() {
         add_branches__foreach
     fi
     arg_branch_name=
+    arg_message=
+    arg_pull_request=
     flag_branch=0
+    flag_message=0
+    flag_optional=0
     flag_skip=0
     flag_wip=0
+    flag_norebase=0
 }
 
 function merge_branch() {
