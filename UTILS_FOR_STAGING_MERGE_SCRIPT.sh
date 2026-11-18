@@ -2,6 +2,31 @@
 # README: This script is used by STAGING_MERGE_SCRIPT.sh and contains
 #         the actual implementation of the merging logic.
 
+function check_for_uncommitted_changes() {
+    if [ -n "$(git status --porcelain)" ]; then
+        # There are uncommitted changes. Let the user confirm that this is intentional
+        # In practice, the only file that should have uncommitted changes is this merge script.
+        # Everything else should be clean.
+        echo ""
+        git status
+        echo ""
+
+        while true; do
+            read -r -p "[Warning] Your working directory contains changes. Do you still want to proceed? (y/n) " yn
+
+            case $yn in
+                [yY])
+                    echo "Proceeding..."
+                    break;;
+                [nN])
+                    echo "Aborting...";
+                    exit;;
+                * ) ;;
+            esac
+        done
+    fi
+}
+
 function merge_branch() {
     local feature_branch=$1
     local branch_type=$2
@@ -60,30 +85,5 @@ function merge_branch() {
                 exit 1
             fi
         fi
-    fi
-}
-
-function check_for_uncommitted_changes() {
-    if [ -n "$(git status --porcelain)" ]; then
-        # There are uncommitted changes. Let the user confirm that this is intentional
-        # In practice, the only file that should have uncommitted changes is this merge script.
-        # Everything else should be clean.
-        echo ""
-        git status
-        echo ""
-
-        while true; do
-            read -r -p "[Warning] Your working directory contains changes. Do you still want to proceed? (y/n) " yn
-
-            case $yn in
-                [yY])
-                    echo "Proceeding..."
-                    break;;
-                [nN])
-                    echo "Aborting...";
-                    exit;;
-                * ) ;;
-            esac
-        done
     fi
 }
