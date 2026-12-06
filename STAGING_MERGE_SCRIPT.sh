@@ -30,7 +30,7 @@ yes)
 
     # Run from temporary location
     echo "[Internal] Running temporary copy of merge script"
-    "$MERGE_SCRIPT__ISOLATED_COPY_LOCATION"
+    "$MERGE_SCRIPT__ISOLATED_COPY_LOCATION" "$@"
     # echo "FATAL: Failed to execute temporary copy of merge script"
     exit 0
     ;;
