@@ -9,7 +9,8 @@
 #include "control/controlbehavior.h"
 #include "control/controlvalue.h"
 #include "preferences/configkey.h"
-#include "preferences/usersettings.h"
+#include "preferences/usersettings_decl.h"
+#include "util/assert.h"
 
 class ControlObject;
 
