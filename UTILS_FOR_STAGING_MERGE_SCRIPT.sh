@@ -21,7 +21,7 @@ function check_for_uncommitted_changes() {
                 [nN])
                     echo "Aborting...";
                     exit;;
-                * ) ;;
+                *) ;;
             esac
         done
     fi
