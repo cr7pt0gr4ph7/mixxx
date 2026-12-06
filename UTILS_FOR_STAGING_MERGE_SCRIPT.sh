@@ -2,36 +2,40 @@
 # README: This script is used by STAGING_MERGE_SCRIPT.sh and contains
 #         the actual implementation of the merging logic.
 
+function echo_stderr() {
+    echo "$1" &>2
+}
+
 function parse_args() {
     merge_mode=
     case "$1" in
     merge|merge-normal)
         merge_mode=merge-normal
-        echo "[Info] Merging all branches into the staging branch (mode: $merge_mode)"
+        echo_stderr "[Info] Merging all branches into the staging branch (mode: $merge_mode)"
         ;;
     merge-squash)
-        echo "[Info] Merging all branches into a squashed linear history (mode: $merge_mode)"
+        echo_stderr "[Info] Merging all branches into a squashed linear history (mode: $merge_mode)"
         ;;
     merge-rebase|merge-with-rebase)
         merge_mode=merge-rebase
-        echo "[Info] Merging all branches into a complete linear history (mode: $merge_mode)"
+        echo_stderr "[Info] Merging all branches into a complete linear history (mode: $merge_mode)"
         ;;
     rebase)
         merge_mode=update-rebase
         merge_upstream_ref="$2"
-        echo "[Info] Rebasing each branch onto the given upstream ref $merge_upstream_ref (mode: $merge_mode)"
+        echo_stderr "[Info] Rebasing each branch onto the given upstream ref $merge_upstream_ref (mode: $merge_mode)"
         ;;
     report)
         merge_mode=report
-        echo "[Info] Creating a report of all branches to be merged."
+        echo_stderr "[Info] Creating a report of all branches to be merged."
         ;;
     *)
-        echo "[Error] Invalid merge mode $1"
+        echo_stderr "[Error] Invalid merge mode $1"
         exit 1
         ;;
     esac
 
-    echo "[Info] Merge Mode: $merge_mode"
+    echo_stderr "[Info] Merge Mode: $merge_mode"
 }
 
 function check_for_uncommitted_changes() {
@@ -39,19 +43,19 @@ function check_for_uncommitted_changes() {
         # There are uncommitted changes. Let the user confirm that this is intentional
         # In practice, the only file that should have uncommitted changes is this merge script.
         # Everything else should be clean.
-        echo ""
-        git status
-        echo ""
+        echo "" >2
+        git status >2
+        echo "" >2
 
         while true; do
-            read -r -p "[Warning] Your working directory contains changes. Do you still want to proceed? (y/n) " yn
+            read -r -p "[Warning] Your working directory contains changes. Do you still want to proceed? (y/n) " yn >2
 
             case $yn in
                 [yY])
-                    echo "Proceeding..."
+                    echo "Proceeding..." >2
                     break;;
                 [nN])
-                    echo "Aborting...";
+                    echo "Aborting..." >2
                     exit;;
                 *) ;;
             esac
@@ -78,26 +82,26 @@ function add_branches() {
     function add_branches__foreach() {
         if [ -z "$arg_branch_name" ]; then
             if [ $flag_branch -eq 1 ]; then
-                echo "[Error] Missing branch name after \"--branch\""
+                echo_stderr "[Error] Missing branch name after \"--branch\""
                 exit 1
             fi
         elif [ $flag_branch -eq 0 ]; then
-            echo "[Error] Missing \"--branch\" before branch name \"$arg_branch_name\""
+            echo_stderr "[Error] Missing \"--branch\" before branch name \"$arg_branch_name\""
             exit 1
         elif [ $flag_skip -eq 1 ]; then
-            echo "[Skipped] $arg_branch_name was flagged with --skip"
+            echo_stderr "[Skipped] $arg_branch_name was flagged with --skip"
         else
             if [ $flag_wip -eq 1 ]; then
-                echo "[Branch] $arg_branch_name (WIP)"
+                echo_stderr "[Branch] $arg_branch_name (WIP)"
             else
-                echo "[Branch] $arg_branch_name"
+                echo_stderr "[Branch] $arg_branch_name"
             fi
             case "$merge_mode" in
             merge-normal)
                 merge_branch $arg_branch_name
                 ;;
             merge-squash|merge-rebase|update-rebase)
-                echo "[Error] Operation mode $1 is not yet implemented"
+                echo_stderr "[Error] Operation mode $1 is not yet implemented"
                 exit 1
                 ;;
             report)
@@ -127,7 +131,7 @@ function add_branches() {
                 echo ""
                 ;;
             *)
-                echo "[Error] Invalid operation mode $1"
+                echo_stderr "[Error] Invalid operation mode $1"
                 exit 1
                 ;;
             esac
@@ -245,9 +249,9 @@ function merge_branch() {
     esac
 
     if git merge-base --is-ancestor "$source_branch" HEAD; then
-        echo "[Skipped] $source_branch has already been merged into the target branch"
+        echo_stderr "[Skipped] $source_branch has already been merged into the target branch"
     else
-        echo "[Merging] $source_branch (type: $branch_type) is being merged"
+        echo_stderr "[Merging] $source_branch (type: $branch_type) is being merged"
         local commit_message="Merge remote-tracking branch '$source_branch' into '$target_branch'"
 
         git merge --rerere-autoupdate -m "${message_prefix}$commit_message" "$source_branch" && git_merge_exitcode=$? || git_merge_exitcode=$?
@@ -256,10 +260,10 @@ function merge_branch() {
             # Check if the working directory is clean to see if that is the case.
             git diff --quiet && git_diff_exitcode=$? || git_diff_exitcode=$?
             if [ "$git_diff_exitcode" -eq 0 ]; then
-                echo "It seems like all conflicts could be automatically resolved. Committing the result and continuing."
+                echo_stderr "It seems like all conflicts could be automatically resolved. Committing the result and continuing."
                 git commit -m "${conflict_message_prefix}$commit_message"
             else
-                echo "[Warning] Merge failed. Please resolve all merge conflicts, commit the result and rerun this script."
+                echo_stderr "[Warning] Merge failed. Please resolve all merge conflicts, commit the result and rerun this script."
                 exit 1
             fi
         fi
